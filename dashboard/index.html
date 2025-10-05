@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AEGIS - Real-time Dashboard</title>
+    <style>
+        body { font-family: 'Consolas', 'Courier New', monospace; background-color: #0d1117; color: #c9d1d9; margin: 0; padding: 20px; }
+        .container { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .card { background-color: #161b22; border: 1px solid #30363d; border-radius: 6px; padding: 15px; }
+        h2 { border-bottom: 1px solid #30363d; padding-bottom: 10px; margin-top: 0; }
+        #workers-list, #logs { height: 300px; overflow-y: auto; font-size: 0.9em; }
+        .log-entry { padding: 4px; border-bottom: 1px solid #2a2a2a; }
+        .log-info { color: #58a6ff; }
+        .log-warn { color: #d29922; }
+        .log-error { color: #f85149; }
+        .metric { font-size: 2em; font-weight: bold; color: #56d364; }
+    </style>
+</head>
+<body>
+    <h1>AEGIS - Real-time Dashboard</h1>
+    <div class="container">
+        <div class="card">
+            <h2>Metrics</h2>
+            <p>Jobs in Queue: <span id="queue-length" class="metric">0</span></p>
+            <p>Active Drones: <span id="active-drones" class="metric">0</span></p>
+        </div>
+        <div class="card">
+            <h2>Drones Status</h2>
+            <div id="workers-list"></div>
+        </div>
+        <div class="card" style="grid-column: span 2;">
+            <h2>Live Logs</h2>
+            <div id="logs"></div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io();
+
+        const queueLengthEl = document.getElementById('queue-length');
+        const activeDronesEl = document.getElementById('active-drones');
+        const workersListEl = document.getElementById('workers-list');
+        const logsEl = document.getElementById('logs');
+
+        socket.on('full_sync', (data) => {
+            updateMetrics(data.metrics);
+            updateWorkers(data.workers);
+        });
+        
+        socket.on('new_log', (log) => {
+            const entry = document.createElement('div');
+            entry.className = `log-entry log-${log.level}`;
+            entry.textContent = `[${log.level.toUpperCase()}] [Drone #${log.pid}] ${log.msg}`;
+            logsEl.appendChild(entry);
+            logsEl.scrollTop = logsEl.scrollHeight;
+        });
+
+        // Anda perlu membuat event 'metrics_update' dan 'worker_update' di main.js
+        // untuk data yang lebih real-time
+        
+        function updateMetrics(metrics) {
+            if(!metrics) return;
+            queueLengthEl.textContent = metrics.queueLength || 0;
+        }
+
+        function updateWorkers(workers) {
+            if(!workers) return;
+            workersListEl.innerHTML = '';
+            activeDronesEl.textContent = Object.keys(workers).length;
+            for(const id in workers) {
+                const w = workers[id];
+                const workerDiv = document.createElement('div');
+                workerDiv.textContent = `ID: ${id} | PID: ${w.pid} | Role: ${w.role} | Status: ${w.status}`;
+                workersListEl.appendChild(workerDiv);
+            }
+        }
+    </script>
+</body>
+</html>

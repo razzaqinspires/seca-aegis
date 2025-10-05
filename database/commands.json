@@ -1,0 +1,26 @@
+[
+  {
+    "command": "!ping",
+    "action_type": "reply_text",
+    "payload": "✅ Pong! Tugas dieksekusi oleh Processor #{pid}. Latency: {latency}ms.",
+    "permission": "everyone",
+    "description": "Mengecek status responsif dari Drone Processor.",
+    "enabled": true
+  },
+  {
+    "command": "!myjid",
+    "action_type": "reply_text",
+    "payload": "JID Anda adalah: {sender.jid}",
+    "permission": "everyone",
+    "description": "Menampilkan JID pengguna yang mengirim pesan.",
+    "enabled": true
+  },
+  {
+    "command": "!status",
+    "action_type": "system_info",
+    "payload": null,
+    "permission": "owner",
+    "description": "Menampilkan status ringkas dari sistem AEGIS.",
+    "enabled": true
+  }
+]

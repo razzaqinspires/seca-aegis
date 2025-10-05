@@ -1,0 +1,38 @@
+# Dihasilkan oleh Kolaborasi Gemini & Profesor Arifi Razzaq
+# File ini menginstruksikan Git untuk mengabaikan file dan direktori tertentu.
+
+# Ketergantungan & Build
+# Direktori ini berisi ratusan ribu file yang dapat diinstal ulang dengan 'npm install'.
+# Tidak boleh pernah dimasukkan ke dalam version control.
+node_modules/
+dist/
+build/
+
+# File Log & Diagnostik
+# File-file ini dihasilkan saat runtime dan tidak relevan untuk version control.
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# File Sesi & Cache
+# Berisi kredensial login WhatsApp dan data cache yang sensitif dan spesifik untuk setiap sesi.
+session/
+auth_info/
+.razzaqcache/
+
+# File Environment
+# SANGAT PENTING: File ini berisi semua kunci API rahasia dan kredensial.
+# Mengabaikan file ini adalah lapisan pertahanan utama.
+.env
+
+# File Backup & Sementara
+# Mengabaikan arsip backup dan file sementara yang dibuat oleh sistem.
+backups/
+*.tmp
+*.bak
+*.swp
+
+# File Sistem Operasi
+.DS_Store
+Thumbs.db

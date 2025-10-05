@@ -1,0 +1,38 @@
+{
+  "botName": "AEGIS-01",
+  "owner": [
+    ["6288804074510", "6283193905842"]
+  ],
+  "clusterCommandPrefix": "!cluster",
+  "scaling": {
+    "ingestorDrones": 1,
+    "minProcessors": 1,
+    "maxProcessors": 6,
+    "scaleUpThreshold": 100,
+    "scaleDownThreshold": 10,
+    "jobTimeoutSeconds": 300
+  },
+  "dashboard": {
+    "enabled": true,
+    "port": 8080
+  },
+  "anomalyDetection": {
+    "enabled": true,
+    "maxErrorsPerMinute": 10
+  },
+  "redis": {
+    "host": "127.0.0.1",
+    "port": 6379,
+    "password": null,
+    "queues": {
+      "main": "aegis:queue:main",
+      "send": "aegis:queue:send",
+      "processing_prefix": "aegis:queue:processing"
+    }
+  },
+  "logging": {
+    "level": "info",
+    "logToFile": true,
+    "logDirectory": "./logs"
+  }
+}

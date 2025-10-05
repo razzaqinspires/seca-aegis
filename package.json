@@ -1,0 +1,26 @@
+{
+  "name": "seca-aegis",
+  "version": "1.7.0",
+  "type": "module",
+  "main": "main.js",
+  "scripts": {
+    "start": "npm run format && npx kill-port 8080 && node main.js",
+    "format": "prettier --write \"**/*.js\""
+  },
+  "dependencies": {
+    "@hapi/boom": "^10.0.1",
+    "@whiskeysockets/baileys": "7.0.0-rc.5",
+    "chokidar": "^3.5.3",
+    "express": "^4.18.2",
+    "ioredis": "^5.3.2",
+    "pino": "^8.16.1",
+    "pino-pretty": "^10.2.3",
+    "qrcode-terminal": "^0.12.0",
+    "socket.io": "^4.7.2",
+    "tar-fs": "^3.0.4"
+  },
+  "devDependencies": {
+    "prettier": "^3.0.3",
+    "kill-port": "^2.0.1"
+  }
+}
